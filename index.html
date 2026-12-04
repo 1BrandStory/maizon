@@ -3,47 +3,59 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#0a0a0a">
+  <meta name="theme-color" content="#F5F1E9">
+  <meta name="description" content="MAIZON — The House of Technology">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="MAIZON — The House of Technology">
   <title>MAIZON — The House of Technology</title>
   <style>
+    :root { --paper: #F5F1E9; --forest: #21382F; }
     * { box-sizing: border-box; }
-    html { background: #0a0a0a; }
+    html, body { min-height: 100%; }
     body {
       margin: 0;
-      min-height: 100vh;
       min-height: 100svh;
-      display: grid;
-      place-items: center;
-      padding: 32px 20px;
-      color: #f5f2ed;
-      background: #0a0a0a;
-      font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+      background: var(--paper);
+      color: var(--forest);
       -webkit-font-smoothing: antialiased;
     }
-    main { width: 100%; text-align: center; }
+    main {
+      min-height: 100svh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 40px 20px;
+    }
     h1 {
+      font-family: Baskerville, 'Iowan Old Style', 'Palatino Linotype', 'Times New Roman', serif;
+      font-weight: 400;
+      font-size: clamp(72px, 17vw, 260px);
+      letter-spacing: -.07em;
+      line-height: .9;
+      padding-right: .07em;
       margin: 0;
-      padding-left: .2em;
-      font-size: clamp(44px, 11vw, 148px);
-      font-weight: 300;
-      line-height: 1.1;
-      letter-spacing: .2em;
     }
     p {
-      margin: 28px 0 0;
-      padding-left: .32em;
-      font-size: clamp(9px, 1.25vw, 14px);
+      font-family: Arial, Helvetica, sans-serif;
       font-weight: 400;
-      line-height: 1.6;
+      font-size: clamp(11px, 1.05vw, 14px);
       letter-spacing: .32em;
+      line-height: 1.5;
+      text-transform: uppercase;
+      margin: clamp(18px, 4vh, 36px) 0 0;
     }
-    @media (max-width: 480px) { p { margin-top: 20px; } }
+    @media (max-width: 600px) {
+      h1 { font-size: clamp(55px, 16.5vw, 100px); }
+      p { font-size: 10px; letter-spacing: .24em; margin-top: 23px; }
+    }
   </style>
 </head>
 <body>
   <main>
     <h1>MAIZON</h1>
-    <p>THE HOUSE OF TECHNOLOGY</p>
+    <p>The House of Technology</p>
   </main>
 </body>
 </html>
