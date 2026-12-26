@@ -84,7 +84,8 @@ h1 em {letter-spacing:-.042em;white-space:nowrap}
 
 /* Content and the three transaction structures */
 .opportunity,.contact {display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:8%}
-.editorial>p,.advantage>p,.offering .shell>p:not(.fine) {margin-top:1.7rem}
+.editorial>p,.advantage>p {margin-top:1.7rem}
+.opportunity .editorial>p+p:not(.belief) {margin-top:1rem}
 .editorial>p {max-width:31em}
 .belief {font-size:clamp(1.6rem,2.08vw,2.35rem);line-height:1.24;letter-spacing:-.025em;color:var(--green);max-width:21em!important;text-wrap:pretty}
 .stat {position:relative;width:min(100%,31rem);justify-self:center;display:flex;flex-direction:column;align-items:center;text-align:center}
@@ -97,7 +98,15 @@ h1 em {letter-spacing:-.042em;white-space:nowrap}
 .measure p {font-size:clamp(1rem,1.35vw,1.4rem);line-height:1.43;max-width:65%;text-wrap:balance;margin-top:4%;color:var(--green)}
 .stat figcaption {font-size:.8125rem;color:#58655f;margin-top:1rem;position:relative}
 .stat a:hover,.address:hover,footer a:hover {color:var(--brass)}
-.advantage {border-top:1px solid var(--line);text-align:center}
+.team {background:#ece9df;border-block:1px solid #dedbcf}
+.team-layout {display:grid;grid-template-columns: .88fr 1.12fr;gap:9%;padding-block:clamp(5rem,7.2vw,8rem)}
+.team-layout h2 {font-size:clamp(2.9rem,4.8vw,5.3rem)}
+.team-layout h2 em {white-space:nowrap}
+.team-layout h2+p {font:400 clamp(1.45rem,2.03vw,2.25rem)/1.26 var(--book);letter-spacing:-.024em;margin-top:1.5rem;color:var(--green);max-width:21em}
+.experience h3 {font-size:clamp(1.72rem,2.2vw,2.45rem)}
+.experience article+article {border-top:1px solid #c9c5b9;padding-top:1.9rem;margin-top:1.9rem}
+.experience p {margin-top:.8rem}
+.advantage {text-align:center}
 .advantage>p {max-width:37em;margin-inline:auto}
 .pillars,.options {display:grid;grid-template-columns:repeat(4,1fr);margin-top:clamp(4rem,5.6vw,6rem);text-align:left}
 .pillars article,.options article {min-width:0;padding-inline:clamp(1.1rem,2.45vw,3rem)}
@@ -106,13 +115,13 @@ h1 em {letter-spacing:-.042em;white-space:nowrap}
 .pillars article:last-child,.options article:last-child {padding-right:0}
 .pillars svg {width:44px;height:44px;display:block;margin-bottom:1.8rem;stroke:var(--brass);fill:none;stroke-width:1.35;stroke-linejoin:round;stroke-linecap:round}
 article p {margin-top:1rem;font-size:clamp(1rem,1.14vw,1.22rem);line-height:1.6}
-.offering {background:radial-gradient(ellipse at 100% 0,#214536,transparent 65%),var(--night)}
-.options {grid-template-columns:repeat(3,1fr)}
+.offering {background:radial-gradient(ellipse at 100% 0,#214536,transparent 65%),var(--night);padding-block:clamp(4.25rem,6.15vw,7rem)}
+.continuity {margin-top:.84rem;max-width:55em;line-height:1.54}
+.options {grid-template-columns:repeat(3,1fr);margin-top:clamp(2.2rem,3.3vw,3.7rem)}
 .options article {padding-inline:clamp(1.6rem,3.65vw,4.5rem)}
 .options h3 {font-size:clamp(2rem,2.8vw,3.25rem)}
-.ordinal {display:block;color:var(--gold);font-size:1.55rem;letter-spacing:-.02em;margin-bottom:2.6rem;font-style:italic}
-.options strong {font:500 clamp(1rem,1.11vw,1.25rem)/1.45 var(--sans);display:block;color:var(--gold);margin-top:1.4rem}
-.fine {font-size:.875rem;line-height:1.6;color:#bdccc3;border-top:1px solid var(--line);padding-top:1.7rem;margin-top:4.5rem}
+.ordinal {display:block;color:var(--gold);font-size:1.55rem;letter-spacing:-.02em;margin-bottom:1.15rem;font-style:italic}
+.fine {font-size:.875rem;line-height:1.6;color:#bdccc3;border-top:1px solid var(--line);padding-top:1.25rem;margin-top:2.6rem}
 
 /* Inquiries stay in the visitor's email app. */
 .contact {align-items:start;gap:9%}
@@ -155,6 +164,7 @@ body:has(dialog[open]) {overflow:hidden}
   .options h3 {font-size:clamp(1.85rem,3.1vw,2.15rem)}
   .contact {gap:6%}
   .opportunity {gap:6%}
+  .team-layout {gap:6%}
   .measure p {max-width:67%}
 }
 @media (min-width:761px) and (max-aspect-ratio:1/1) {
@@ -186,6 +196,11 @@ body:has(dialog[open]) {overflow:hidden}
   .action {font-size:.935rem;min-height:51px;padding:.95rem 1.5rem}
   .art {top:auto;bottom:0;left:51%;width:clamp(17rem,74vw,26rem);transform:translate(-50%,-9%)}
   .space {padding-block:5.2rem}
+  .team-layout {display:block;padding-block:4.5rem}
+  .team-layout h2 {font-size:clamp(2.55rem,9.6vw,3.85rem)}
+  .team-layout h2+p {margin-top:1.1rem}
+  .experience {margin-top:2.4rem}
+  .experience article+article {padding-top:1.65rem;margin-top:1.65rem}
   .opportunity,.contact {display:flex;flex-direction:column;gap:3.75rem;align-items:stretch}
   h2,.contact h2 {font-size:clamp(2.5rem,9.6vw,3.85rem);line-height:1.06}
   .label {font-size:.75rem;margin-bottom:1.4rem}
@@ -204,13 +219,14 @@ body:has(dialog[open]) {overflow:hidden}
   .pillars article {padding-inline:1.25rem}
   .pillars svg {width:39px;height:39px;margin-bottom:1.15rem}
   .pillars h3 {font-size:1.7rem}
-  .options {grid-template-columns:1fr;gap:2.2rem;margin-top:3rem}
-  .options article,.options article+article {border:0;border-top:1px solid var(--line);padding:2rem 0 0}
+  .offering {padding-block:4rem}
+  .continuity {margin-top:.85rem}
+  .options {grid-template-columns:1fr;gap:1.7rem;margin-top:2rem}
+  .options article,.options article+article {border:0;border-top:1px solid var(--line);padding:1.55rem 0 0}
   .ordinal {display:inline-block;margin:0 1rem 0 0;font-size:1.45rem;vertical-align:baseline}
   .options h3 {font-size:2rem;display:inline}
-  .options strong {margin-top:1.25rem}
   .options p {margin-top:.7rem}
-  .fine {font-size:.84375rem;margin-top:3rem}
+  .fine {font-size:.84375rem;margin-top:2rem}
   #inquiry {gap:1.45rem}
   #inquiry .action {margin-top:0}
   footer {flex-wrap:wrap;align-items:center;text-align:left;gap:2rem 1rem;padding-block:2.6rem;font-size:.9rem}
@@ -267,7 +283,7 @@ body:has(dialog[open]) {overflow:hidden}
         </div>
         <div class="hero-copy">
           <h1 id="title">The future of<br>IT services.<br><em>Built together.</em></h1>
-          <p>We are bringing together exceptional IT services, managed services and cybersecurity companies to build the next generation of AI-enabled technology services.</p>
+          <p>We’re bringing together exceptional IT services, managed services, cybersecurity and AI software companies to build the next generation of AI-enabled technology services.</p>
           <a class="action" href="#opportunity">Explore the Opportunity</a>
         </div>
       </div>
@@ -277,8 +293,9 @@ body:has(dialog[open]) {overflow:hidden}
       <div class="editorial">
         <div class="label">The opportunity</div>
         <h2 id="change">The industry<br>is changing.</h2>
-        <p>Artificial intelligence is fundamentally reshaping how technology services are delivered. The next generation of IT companies will combine human expertise, intelligent automation and the power of scale.</p>
-        <p class="belief">We believe the next generation of industry leaders will be built together.</p>
+        <p>How much should you invest in AI, and who will lead the business through that change? For many IT founders, the decision to invest comes just as they’re planning for succession.</p>
+        <p>MAIZON’s approach is to share software and specialists across companies. A local team could automate routine support requests and offer round-the-clock security monitoring without building its own security operations center.</p>
+        <p class="belief">Your team can serve more customers without having to grow at the same pace.</p>
       </div>
       <figure class="stat">
         <div class="stat-art" aria-hidden="true">
@@ -299,10 +316,29 @@ body:has(dialog[open]) {overflow:hidden}
       </figure>
     </section>
 
+    <section class="team" aria-labelledby="who">
+      <div class="shell team-layout">
+        <div>
+          <h2 id="who">Who is <em>MAIZON?</em></h2>
+          <p>We’re technology founders and operators building a group of companies that share expertise while staying close to their customers.</p>
+        </div>
+        <div class="experience">
+          <article>
+            <h3>Running technology companies</h3>
+            <p>Across ENETsolutions, Computex and Calian, our experience includes leading marketing and technology alliances and integrating brands after acquisitions. Our team has also built AI software and grown managed services businesses.</p>
+          </article>
+          <article>
+            <h3>Investing as operators</h3>
+            <p>Radazon Capital offers an example of the hands-on ownership we value. The private investment firm acquired Systato, and its managing partner became CEO. Today, Systato provides technology support to more than 1,000 small and midsize businesses.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
     <section class="shell advantage space" aria-labelledby="advantage">
       <div class="label">The MAIZON advantage</div>
       <h2 id="advantage">What you’ve built matters.<br><em>What comes next matters too.</em></h2>
-      <p>MAIZON brings together independent technology companies, preserving what makes them successful while providing the resources to accelerate their future.</p>
+      <p>When a customer asks for a new service, your team can draw on the skills and relationships of the wider group.</p>
       <div class="pillars">
         <article>
           <svg viewBox="0 0 48 48" aria-hidden="true">
@@ -339,27 +375,23 @@ body:has(dialog[open]) {overflow:hidden}
 
     <section class="offering night space" aria-labelledby="paths">
       <div class="shell">
-        <div class="label">The offering</div>
         <h2 id="paths">Your business. <em>Your next chapter.</em></h2>
-        <p>Every founder has different ambitions. We offer three flexible paths forward.</p>
+        <p class="continuity">You can keep your brand or choose a shared identity. Your local team can continue to manage customer relationships, renewals and day-to-day service. Together, we’ll decide how involved you want to be.</p>
         <div class="options">
           <article>
             <span class="ordinal">01</span>
             <h3>Full Exit</h3>
-            <strong>100% Cash</strong>
-            <p>Realize the value of what you’ve built and move confidently into your next chapter.</p>
+            <p>Sell your business and agree on a handover plan for your team and customers before you step away.</p>
           </article>
           <article>
             <span class="ordinal">02</span>
             <h3>Shared Growth</h3>
-            <strong>80% Cash + 20% MAIZON Equity</strong>
-            <p>Receive liquidity today while participating in the future growth of MAIZON through an equity investment.</p>
+            <p>Sell your business and reinvest part of the proceeds in MAIZON to share in the future growth of the group.</p>
           </article>
           <article>
             <span class="ordinal">03</span>
             <h3>Gradual Transition</h3>
-            <strong>80% Cash + 20% Phased Buyout</strong>
-            <p>Receive 80% upfront and transition your remaining ownership over four years.</p>
+            <p>Transfer ownership in stages while you mentor the next leader and introduce them to your customers.</p>
           </article>
         </div>
         <p class="fine">All transaction structures are subject to mutual agreement and due diligence.</p>
@@ -394,7 +426,6 @@ body:has(dialog[open]) {overflow:hidden}
       <span>MAIZON</span>
       <small>The House of Technology</small>
     </div>
-    <div class="location">Houston, Texas<br><a href="mailto:growth@maizon.tech">growth@maizon.tech</a></div>
     <div class="legal">© MAIZON 2026 <i aria-hidden="true"></i> <button class="link" id="privacy-open" type="button">Privacy Policy</button></div>
   </footer>
   <dialog aria-labelledby="privacy-title">
