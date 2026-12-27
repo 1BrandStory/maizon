@@ -85,11 +85,11 @@ h1 em {letter-spacing:-.042em}
 .vision p {max-width:23em;margin-top:1.4rem;font-size:clamp(1.125rem,1.52vw,1.55rem);line-height:1.45}
 .answers article+article {margin-top:1.7rem;border-top:1px solid var(--line);padding-top:1.7rem}
 .answers h3 {font-size:clamp(1.85rem,2.5vw,2.85rem)}
-.answers p,.owner-options {font-size:clamp(1rem,1.19vw,1.25rem);line-height:1.55;margin:.62rem 0 0;color:var(--body)}
-.owner-options {padding-inline-start:1.15em}
-.owner-options li {padding-inline-start:.25em;text-wrap:pretty}
-.owner-options li+li {margin-top:.82em}
-.owner-options li::marker {color:#846537}
+.answers ul {font-size:clamp(1rem,1.19vw,1.25rem);line-height:1.55;margin:.62rem 0 0;color:var(--body);padding-inline-start:1.15em}
+.answers li {padding-inline-start:.25em;text-wrap:pretty}
+.answers li+li {margin-top:.4em}
+.answers li::marker {color:#846537}
+.answers .owner-options li+li {margin-top:.82em}
 .owner-options strong {color:var(--green);font-weight:600}
 .invitation {display:flex;align-items:center;justify-content:space-between;gap:2.5rem;padding-block:clamp(4rem,6.3vw,7rem)}
 .invitation h2 {font-size:clamp(2.85rem,5.1vw,5.5rem)}
@@ -211,13 +211,21 @@ body:has(dialog[open]) {overflow:hidden}
       </div>
       <div class="answers">
         <article>
-          <h3>Your customers</h3>
-          <p>You can keep your brand and local leadership. When customers call, they can still reach the people who know their business.</p>
-          <p>With AI-powered self-service, customers can reset passwords or install approved software without waiting for a technician. They also gain access to a wider team of specialists and new services, including AI management and 24/7 cybersecurity monitoring.</p>
+          <h3 id="customers">Your customers</h3>
+          <ul aria-labelledby="customers">
+            <li>The same local brand, leaders and team they trust.</li>
+            <li>Faster fixes through AI-powered self-service.</li>
+            <li>AI that can detect and fix device and network issues before they disrupt work.</li>
+            <li>Access to more specialists, AI management and 24/7 cybersecurity monitoring.</li>
+          </ul>
         </article>
         <article>
-          <h3>Your team</h3>
-          <p>When AI handles repetitive tickets, your engineers have more time for work they enjoy. They can learn new skills alongside specialists and take on bigger projects, like building a tool that sets up every new hire’s apps and accounts before their first day.</p>
+          <h3 id="team">Your team</h3>
+          <ul aria-labelledby="team">
+            <li>Fewer repetitive tickets and manual fixes.</li>
+            <li>Hands-on learning with AI and security specialists.</li>
+            <li>More time to build tools that help customers every day.</li>
+          </ul>
         </article>
         <article>
           <h3 id="paths">Your role</h3>
