@@ -82,9 +82,15 @@ h1 em {letter-spacing:-.042em}
 /* Owners and their teams */
 .approach {display:grid;grid-template-columns:.94fr 1.06fr;gap:7%;align-items:start;padding-block:clamp(5rem,7.6vw,8.5rem)}
 .approach h2 {font-size:clamp(3rem,5.85vw,6.2rem);line-height:1.02}
+.vision p {max-width:23em;margin-top:1.4rem;font-size:clamp(1.125rem,1.52vw,1.55rem);line-height:1.45}
 .answers article+article {margin-top:1.7rem;border-top:1px solid var(--line);padding-top:1.7rem}
 .answers h3 {font-size:clamp(1.85rem,2.5vw,2.85rem)}
-.answers p {font-size:clamp(1rem,1.19vw,1.25rem);line-height:1.55;margin-top:.62rem}
+.answers p,.owner-options {font-size:clamp(1rem,1.19vw,1.25rem);line-height:1.55;margin:.62rem 0 0;color:var(--body)}
+.owner-options {padding-inline-start:1.15em}
+.owner-options li {padding-inline-start:.25em;text-wrap:pretty}
+.owner-options li+li {margin-top:.82em}
+.owner-options li::marker {color:#846537}
+.owner-options strong {color:var(--green);font-weight:600}
 .invitation {display:flex;align-items:center;justify-content:space-between;gap:2.5rem;padding-block:clamp(4rem,6.3vw,7rem)}
 .invitation h2 {font-size:clamp(2.85rem,5.1vw,5.5rem)}
 .invitation em {white-space:nowrap}
@@ -199,19 +205,27 @@ body:has(dialog[open]) {overflow:hidden}
     </section>
 
     <section class="shell approach" id="opportunity" aria-labelledby="change">
-      <h2 id="change">What we can<br> <em>build together.</em></h2>
+      <div class="vision">
+        <h2 id="change">What we can<br> <em>build together.</em></h2>
+        <p>A technology-enabled service that gives local IT teams the reach of a larger provider.</p>
+      </div>
       <div class="answers">
         <article>
           <h3>Your customers</h3>
           <p>You can keep your brand and local leadership. When customers call, they can still reach the people who know their business.</p>
+          <p>With AI-powered self-service, customers can reset passwords or install approved software without waiting for a technician. They also gain access to a wider team of specialists and new services, including AI management and 24/7 cybersecurity monitoring.</p>
         </article>
         <article>
           <h3>Your team</h3>
-          <p>Local IT teams can share security specialists to offer round-the-clock monitoring. AI software can handle routine requests so your engineers have more time for customers.</p>
+          <p>When AI handles repetitive tickets, your engineers have more time for work they enjoy. They can learn new skills alongside specialists and take on bigger projects, like building a tool that sets up every new hire’s apps and accounts before their first day.</p>
         </article>
         <article>
           <h3 id="paths">Your role</h3>
-          <p>You can stay invested in MAIZON, hand over leadership in stages or sell outright. We’ll agree on a plan with you before the sale.</p>
+          <ul class="owner-options" aria-labelledby="paths">
+            <li><strong>Sell outright.</strong> We’ll plan the transition together to protect your legacy, your team and your customer relationships.</li>
+            <li><strong>Sell a majority stake.</strong> Stay on for up to four years to lead your business while MAIZON invests in its growth.</li>
+            <li><strong>Sell and reinvest.</strong> Put a portion of the proceeds into MAIZON and own a stake in what we build together.</li>
+          </ul>
         </article>
       </div>
     </section>
